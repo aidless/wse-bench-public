@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   sensitive-residue:
+    timeout-minutes: 30
     name: Detect re-introduced private fields
     runs-on: ubuntu-latest
     steps:
@@ -28,6 +29,7 @@ jobs:
         run: python _audit_sensitive_residue.py --ci
 
   python-syntax:
+    timeout-minutes: 30
     name: Compile-check all Python sources
     runs-on: ubuntu-latest
     steps:
@@ -47,6 +49,7 @@ jobs:
           PY
 
   manifest-tampering:
+    timeout-minutes: 30
     name: Re-anchor manifest canonical hash
     runs-on: ubuntu-latest
     steps:
