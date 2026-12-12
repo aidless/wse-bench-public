@@ -18,7 +18,7 @@ This is a **release repository**: the benchmark manifest, the ledger, the
 audit reports, and the exact scripts that produced them. It ships **no
 install entry point and no test suite** — running `pytest` here finds
 nothing, by design. The reproduction scripts keep their original
-author-machine paths (e.g. `F:\hf_cache`) as provenance records of how the
+author-machine paths (e.g. `<author-cache>`) as provenance records of how the
 numbers were produced; treat them as documentation, not as a supported
 CLI. The canonical entry point is regenerating on your own machine via
 the reproduction scripts below.
