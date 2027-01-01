@@ -45,7 +45,7 @@ placeholder strings. None of them rerun Qwen.
 6. **Known rounding residue, left in place.** Ledger `large_n_full.delta` is
    `0.2035`. `_r28_largen_summary.json` has `0.204166…`. The drift check
    prints that residual and allows it inside absolute tolerance 0.001.
-7. **No pytest suite, by design.** `pytest` finds nothing. That is not a
-   hidden green test run.
+7. **Offline tests only.** `tests/test_release_audit.py` checks the release
+   contract. These tests provide no evidence of a live reproduction.
 8. **Multi-model replication is still open.** The ledger marks Llama-3.1-8B
    and Mistral-7B as `未消`. This release does not close that row.

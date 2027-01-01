@@ -39,7 +39,7 @@ python3 demo.py
 python3 tools/check_release_drift.py
 ```
 
-There is no pytest suite, by design. `scripts/run_ablation.sh` is not in this
+Run `python3 -m pytest tests/ -q` with pytest installed. `scripts/run_ablation.sh` is not in this
 release. A pull request that does not state how it was verified will not be reviewed.
 
 ## Claim-changing changes
