@@ -1,0 +1,35 @@
+name: release-audit
+
+# Offline consistency gate for the data + report release.
+# Proves demo.py and the sealed-count drift check. Does not install a package,
+# download weights, or rerun a model. A green job is not a live evolution result.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-audit:
+    name: Offline release audit
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+
+      - name: Read-only demo (no install)
+        run: python3 demo.py
+
+      - name: Drift check 156/153/37 and r28 summary vs ledger
+        run: python3 tools/check_release_drift.py
